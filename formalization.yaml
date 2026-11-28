@@ -31,7 +31,7 @@ sources:
   - title: "Optimization Problems — Constant 85a (Exponent for commutators close to the identity)"
     authors: ["Terence Tao"]
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/85a.md"
-    type: "web post"
+    type: "web discussion"
     relationship: "background"
   - title: "Commutators close to the identity"
     authors: ["Terence Tao"]
@@ -44,7 +44,7 @@ sources:
     authors: ["Boris Bilich"]
     year: 2026
     location: "https://github.com/bilichboris/TaoCommutators"
-    type: "web post"
+    type: "web discussion"
     relationship: "background"
     note: "[Bil26] Prior world record C_85 <= 4 and Lean 4 formalization."
   - title: "On commutators in properly infinite W*-algebras"
@@ -55,7 +55,7 @@ sources:
     note: "[Pop82] Proved the lower bound C_85 >= 1."
 
 related_formalizations:
-  - project: "bilichboris/TaoCommutators"
+  - id: "https://github.com/bilichboris/TaoCommutators"
     relationship: "builds-on"
     note: "Upgrades [Bil26]'s modular Cuntz/killed-walk Lean 4 framework to Lean v4.35.0 and strengthens C_85 <= 4 to C_85 <= 3."
 
