@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound C_85 <= 3 for Commutators Close to the Identity"
+  description: >-
+    Lean 4 formalization proving m_H(epsilon) <= C * (log(1/epsilon))^3 *
+    log(34 * log(1/epsilon)) and consequently C_85 <= 3 for every
+    infinite-dimensional complex Hilbert space H, improving the prior record
+    C_85 <= 4 ([Bil26]) by keeping the upper boundary-killing barrier in the
+    Narayana/reflection path bound and introducing a two-scale Banach
+    contraction at delta = 1 / (250000 n^3 log n).
+  authors:
+    - "Jacob (@Jac0xb)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jacob (@Jac0xb)"
+
+classification:
+  arxiv: ["math.FA", "math.OA"]
+  msc2020: ["47B47", "46L05"]
+
+sources:
+  - title: "Improved O(log^3(1/epsilon) log log(1/epsilon)) bound for commutators close to the identity"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original upper-barrier Narayana refinement and two-scale fixed-point
+      proof built on [Bil26]'s Lean 4 framework by Jacob (@Jac0xb) with AI
+      assistance, improving C_85 <= 4 ([Bil26]) to C_85 <= 3.
+  - title: "Optimization Problems — Constant 85a (Exponent for commutators close to the identity)"
+    authors: ["Terence Tao"]
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/85a.md"
+    type: "web post"
+    relationship: "background"
+  - title: "Commutators close to the identity"
+    authors: ["Terence Tao"]
+    year: 2019
+    location: "https://arxiv.org/abs/1805.11131"
+    type: "paper"
+    relationship: "background"
+    note: "[Tao19] J. Operator Theory 82(2) (2019), 369-382. Proved C_85 <= 5 via O(log^5(1/epsilon)) commutator construction."
+  - title: "An O(log^4(1/epsilon)) refinement of Tao's construction of commutators close to the identity"
+    authors: ["Boris Bilich"]
+    year: 2026
+    location: "https://github.com/bilichboris/TaoCommutators"
+    type: "web post"
+    relationship: "background"
+    note: "[Bil26] Prior world record C_85 <= 4 and Lean 4 formalization."
+  - title: "On commutators in properly infinite W*-algebras"
+    authors: ["Sorin Popa"]
+    year: 1982
+    type: "paper"
+    relationship: "background"
+    note: "[Pop82] Proved the lower bound C_85 >= 1."
+
+related_formalizations:
+  - project: "bilichboris/TaoCommutators"
+    relationship: "builds-on"
+    note: "Upgrades [Bil26]'s modular Cuntz/killed-walk Lean 4 framework to Lean v4.35.0 and strengthens C_85 <= 4 to C_85 <= 3."
+
+status:
+  scope: >-
+    Complete end-to-end formalization of m_H(epsilon) = O(log^3(1/epsilon) *
+    log(34 * log(1/epsilon))), the non-degeneracy lower bound 1/4 <= m_H(epsilon),
+    and the exponent bound C_85 <= 3 for every infinite-dimensional complex Hilbert
+    space H. Zero sorry, zero native_decide, zero set_option, zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted (LLM)"]
+      framework: "Automated theorem proving workflow"
+      tool_setup: "AI-assisted mathematical refinement and Lean 4 formalization with Mathlib v4.35.0"
+  notes: >-
+    Narayana/reflection refinement, two-scale fixed-point proof, and Lean 4.35.0 formalization
+    carried out with AI assistance under human review; verified with `lake build` (3,689 jobs, exit
+    0, 0 warnings outside Challenge.lean) and 6-kernel `lake comparator --paranoid` (Lean paranoid,
+    lean4lean 53,984 decls, nanoda, con-leche 53,987 decls --verified, con-ron 53,987 decls
+    --verified, Lean default).
+fidelity:
+  divergences: "None known; m_H and C85a match teorth/optimizationproblems constants/85a.md verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers: ["Jacob (@Jac0xb)"]
+  notes: >-
+    Verified with `lake +leanprover/lean4:v4.35.0 build` (3,689 jobs, exit 0, 0 warnings outside
+    Challenge.lean) and 6-kernel `lake comparator --paranoid` (`Your solution is okay!`; lean4lean
+    53,984 decls, con-leche/con-ron 53,987 decls --verified, strictly [propext, Quot.sound,
+    Classical.choice]).
+alignment:
+  namespace: "Optim.Commutators"
+  statements:
+    - source: "Existence of C > 0 with m_H(epsilon) <= C (log(1/epsilon))^3 log(34 log(1/epsilon))"
+      lean: "Optim.Commutators.mainTheorem_log3"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit commutator witnesses D, X in B(H) for all 0 < epsilon <= 1/2."
+    - source: "1/4 <= m_H(epsilon) <= C (log(1/epsilon))^3 log(34 log(1/epsilon))"
+      lean: "Optim.Commutators.m_H_pos_and_le"
+      module: "Challenge"
+      status: "proved"
+      note: "Non-degeneracy lower bound blocking sInf vacuity alongside the upper bound."
+    - source: "C_85a(H) <= 3"
+      lean: "Optim.Commutators.c85a_le_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Asymptotic limsup exponent bound with explicit boundedness above."
+
+acknowledgements: "Boris Bilich (TaoCommutators), Mathlib, and the Lean 4 toolchain (Lean, Lake, Comparator, lean4lean, NanoDa, con-leche, con-ron)."

@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Optim.Commutators.mainTheorem_log3",
+    "Optim.Commutators.m_H_pos_and_le",
+    "Optim.Commutators.c85a_le_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
